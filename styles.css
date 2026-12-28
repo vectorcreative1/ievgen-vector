@@ -543,14 +543,16 @@ p, figcaption, blockquote { text-wrap:pretty; }
 /* Nobody: same story layout, her own pink */
 .nb .va-num { color:#ff4f81; }
 .nb .va-hero > img, .nb .va-chapter > img { aspect-ratio:4/5; object-fit:cover; object-position:top; }
+.nb .va-chapter > img[src*="nobody-fire"] { aspect-ratio:auto; max-width:460px; justify-self:end; }
+@media (max-width:820px) { .nb .va-chapter > img[src*="nobody-fire"] { justify-self:center; } }
 .nb-stills { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:36px; }
 .nb-stills img { width:100%; aspect-ratio:9/16; object-fit:cover; border-radius:14px; }
 .nb-loops { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:36px; }
 .nb-loops video { width:100%; aspect-ratio:9/16; object-fit:cover; border-radius:14px; background:#111; }
-.nb-track { display:grid; grid-template-columns:minmax(0,340px) 1fr; gap:clamp(2rem,6vw,5rem); margin-top:36px; align-items:start; }
-.nb-track > div:first-child { position:sticky; top:90px; }
+.nb-track { margin-top:36px; }
+.nb-track > div:first-child { max-width:380px; margin:0 auto; }
 .nb-track .spot { max-width:none; margin:0; }
-.nb-lyrics { columns:2; column-gap:40px; }
+.nb-lyrics { columns:4; column-gap:28px; margin-top:clamp(2.5rem,5vw,4rem); font-size:.95rem; }
 .nb-lyrics p { break-inside:avoid; margin-bottom:24px; font-weight:300; line-height:1.7; }
 .nb-lyrics p.hook { color:#ff4f81; font-weight:500; line-height:1.5; }
 .nb-lyrics p.nb-sign { color:var(--muted); font-size:.85rem; }
@@ -568,8 +570,7 @@ p, figcaption, blockquote { text-wrap:pretty; }
 @media (max-width:820px) {
   .nb-stills { grid-template-columns:1fr 1fr; }
   .nb-loops { grid-template-columns:1fr 1fr; }
-  .nb-track { grid-template-columns:1fr; }
-  .nb-track > div:first-child { position:static; max-width:340px; margin:0 auto; width:100%; }
+  .nb-lyrics { columns:2; }
   .rk-grid { grid-template-columns:1fr; }
 }
 @media (max-width:520px) { .nb-lyrics { columns:1; } }
@@ -598,7 +599,7 @@ p, figcaption, blockquote { text-wrap:pretty; }
 .va-ep.flip .va-ep-film { order:1; }
 .va-ep .spot-v { max-width:340px; margin:0 auto; }
 .vframe { position:relative; overflow:hidden; border-radius:16px; }
-.va-ep .vframe video { display:block; width:100%; aspect-ratio:9/16; object-fit:cover; border-radius:16px; background:#000; }
+.va-ep .vframe video, .nb-track .vframe video { display:block; width:100%; aspect-ratio:9/16; object-fit:cover; border-radius:16px; background:#000; }
 .vframe button { position:absolute; z-index:3; left:50%; top:50%; width:84px; height:84px; margin:-42px 0 0 -42px; border:0; border-radius:50%; background:#ff003c; box-shadow:0 8px 30px rgba(0,0,0,.55); cursor:pointer; transition:transform .2s; }
 .vframe button::after { content:""; position:absolute; left:33px; top:28px; border-left:23px solid #fff; border-top:14px solid transparent; border-bottom:14px solid transparent; }
 .vframe button:hover, .vframe button:focus-visible { transform:scale(1.1); }
@@ -1028,3 +1029,8 @@ p, figcaption, blockquote { text-wrap:pretty; }
 .anatomy text.sub { fill:rgba(255,255,255,.62); font-size:15px; letter-spacing:0; }
 @media (max-width:900px) { .c-concept .scales { grid-template-columns:repeat(3,1fr); } }
 @media (max-width:760px) { .c-concept .scales { grid-template-columns:repeat(2,1fr); } .anatomy .note { display:none; } }
+/* Nobody: the wide character sheets */
+.nb-wide { margin:36px 0 0; }
+.nb-wide img { display:block; width:100%; height:auto; background:#000; border-radius:14px; }
+.va-hero.nb-intro { display:block; padding-bottom:clamp(2rem,4vw,3.5rem); }
+.nb-intro .nb-wide { margin-top:clamp(2rem,4vw,3rem); }
