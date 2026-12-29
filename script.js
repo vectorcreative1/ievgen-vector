@@ -55,7 +55,7 @@
   });
 
   // episode films: gradient frame and a red play button in the middle until the film starts
-  document.querySelectorAll('.va-ep .spot video, .nb-track .spot video').forEach((video) => {
+  document.querySelectorAll('.va-ep .spot video, .nb-track .spot video, .op-intro .spot video').forEach((video) => {
     const frame = document.createElement('div');
     const button = document.createElement('button');
     frame.className = 'vframe';

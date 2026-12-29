@@ -582,8 +582,8 @@ p, figcaption, blockquote { text-wrap:pretty; }
 .op-duo, .op-tall, .op-faces { display:grid; gap:16px; margin-top:36px; }
 .op-duo { grid-template-columns:repeat(2,1fr); }
 .op-tall, .op-faces { grid-template-columns:repeat(4,1fr); }
-.op-duo img, .op-tall img, .op-faces img { width:100%; border-radius:14px; object-fit:cover; }
-.op-duo img { aspect-ratio:16/9; }
+.op-duo img, .op-duo video, .op-tall img, .op-faces img { width:100%; border-radius:14px; object-fit:cover; }
+.op-duo img, .op-duo video { aspect-ratio:16/9; }
 .op-tall img { aspect-ratio:9/16; }
 .op-faces img { aspect-ratio:3/4; }
 .op-after-chapter { margin:0 0 clamp(3rem,7vw,6rem); }
@@ -1034,3 +1034,16 @@ p, figcaption, blockquote { text-wrap:pretty; }
 .nb-wide img { display:block; width:100%; height:auto; background:#000; border-radius:14px; }
 .va-hero.nb-intro { display:block; padding-bottom:clamp(2rem,4vw,3.5rem); }
 .nb-intro .nb-wide { margin-top:clamp(2rem,4vw,3rem); }
+/* O.P.I.E.K.A.: character sheets, wardrobe and the node board */
+.op-sheet, .op-pair { margin-top:16px; }
+.op-sheet img, .op-sheet video, .op-pair img { display:block; width:100%; height:auto; border-radius:14px; }
+.op-pair { display:grid; grid-template-columns:.845fr 1.063fr; gap:16px; }
+.op-board { margin-top:36px; }
+.op-two { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px; }
+.op-two img, .op-two video { display:block; width:100%; height:100%; object-fit:cover; border-radius:14px; }
+@media (max-width:620px) { .op-pair, .op-two { grid-template-columns:1fr; } }
+/* O.P.I.E.K.A.: the episode opens the page */
+.va-hero.op-intro { display:block; padding-bottom:clamp(2rem,4vw,3.5rem); }
+.op .op-intro .spots { margin:clamp(2rem,4vw,3rem) 0 0; }
+.op-intro .spot { flex:1 1 100%; max-width:100%; margin:0; }
+.op-intro .vframe video { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:16px; background:#000; }
